@@ -1,0 +1,248 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Lua Lupinacci</title>
+<meta name="claude:search" content="Portfólio pessoal de uma artista multifacetada que trabalha como drag queen, professora de inglês, tatuadora e fotógrafa. Site em preto e branco, limpo e com cara tecnológica, com seções para cada área, galeria filtrável e contato. Parecido com um site de portfólio de artista ou link na bio.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Syne:wght@700;800&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#fff,#000);--ink:light-dark(#000,#fff);--mid:light-dark(#6b6b6b,#9a9a9a);--line:light-dark(#000,#fff);--soft:light-dark(#f2f2f2,#111)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;scroll-padding-top:72px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Inter,system-ui,sans-serif;overflow-x:clip}
+a{color:inherit}
+h1,h2,h3{font-family:Syne,Inter,sans-serif;font-weight:800;line-height:1.05;margin:0}
+h1{font-size:clamp(40px,5.6vw,92px);letter-spacing:-.03em}
+h2{font-size:clamp(32px,5vw,52px);letter-spacing:-.02em}
+h3{font-size:22px}
+p{margin:0}
+.band{padding-block:clamp(40px,6vw,96px);padding-inline:max(5vw,16px)}
+.wrap{max-width:1240px;margin:0 auto}
+img{max-width:100%;display:block}
+:focus-visible{outline:2px solid var(--ink);outline-offset:3px}
+
+/* nav */
+nav{position:sticky;top:0;z-index:5;background:var(--bg);border-bottom:1px solid var(--line);padding:0 max(5vw,16px)}
+nav .wrap{display:flex;align-items:center;gap:16px;height:60px}
+nav b{font-family:Syne,sans-serif;font-size:20px;margin-right:auto;white-space:nowrap;flex:none}
+@media(max-width:600px){nav b{font-size:16px}nav .wrap{gap:8px}}
+nav .links{display:flex;gap:4px;overflow-x:auto}
+nav .links a{flex:none;text-decoration:none;padding:10px 12px;font-weight:500;font-size:15px;border-radius:999px}
+nav .links a:hover{background:var(--ink);color:var(--bg)}
+
+/* hero */
+.hero{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:clamp(24px,4vw,56px);align-items:end}
+.hero .lede{font-size:clamp(17px,1.6vw,20px);max-width:34ch;margin-top:20px;color:var(--mid)}
+.roles{display:flex;flex-wrap:wrap;gap:8px;margin-top:28px}
+.roles a{border:1px solid var(--line);border-radius:999px;padding:10px 18px;text-decoration:none;font-weight:600}
+.roles a:hover{background:var(--ink);color:var(--bg)}
+.trio{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;height:clamp(320px,52vh,560px)}
+.trio .ph:nth-child(2){margin-top:30px}
+.trio .ph:nth-child(3){margin-top:60px}
+.trio .ph:nth-child(4){margin-top:90px}
+
+/* photo slot */
+.ph{position:relative;background:var(--soft);border:1px solid var(--line);overflow:hidden;display:flex;align-items:flex-end;min-height:180px}
+.ph img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 25%;filter:grayscale(1) contrast(1.08)}
+.ph::before{content:"";position:absolute;inset:0;background:
+ linear-gradient(var(--line),var(--line)) center/1px 100% no-repeat,
+ linear-gradient(var(--line),var(--line)) center/100% 1px no-repeat;opacity:.08}
+.ph:has(img)::before{display:none}
+.ph span{position:relative;background:var(--bg);border-top:1px solid var(--line);border-right:1px solid var(--line);padding:6px 12px;font-size:13px;font-weight:600}
+.marquee{border-block:1px solid var(--line);overflow:hidden;white-space:nowrap;font-family:Syne,sans-serif;font-size:clamp(22px,3vw,34px);padding:14px 0}
+.marquee div{display:inline-block;animation:mq 28s linear infinite}
+@keyframes mq{to{transform:translateX(-50%)}}
+@media(prefers-reduced-motion:reduce){.marquee div{animation:none}html{scroll-behavior:auto}}
+
+/* areas */
+.area{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(24px,4vw,64px);align-items:center}
+.inv{background:var(--ink);color:var(--bg)}
+.inv .ph{border-color:var(--bg);background:#1a1a1a}
+.inv .ph span{background:var(--ink);border-color:var(--bg)}
+.area .ph{aspect-ratio:4/5}
+.tag{display:inline-block;border:1px solid currentColor;border-radius:999px;padding:4px 12px;font-size:14px;font-weight:600;margin-bottom:18px}
+.area p.txt a{font-weight:600}
+.area p.txt{margin-top:18px;max-width:52ch;font-size:17px}
+ul.list{list-style:none;padding:0;margin:24px 0 0;border-top:1px solid currentColor}
+ul.list li{display:flex;justify-content:space-between;gap:16px;padding:12px 0;border-bottom:1px solid currentColor;flex-wrap:wrap}
+ul.list li small{opacity:.65;font-size:14px}
+.stats{display:flex;flex-wrap:wrap;gap:12px 32px;margin-top:22px}
+.stats b{display:block;font:800 clamp(22px,2.2vw,28px)/1.1 Syne,Inter,sans-serif}
+.stats small{display:block;font-size:14px;opacity:.7;max-width:32ch}
+.btn{display:inline-block;margin-top:28px;padding:14px 22px;border-radius:999px;background:var(--ink);color:var(--bg);text-decoration:none;font-weight:600;min-height:44px}
+.inv .btn{background:var(--bg);color:var(--ink)}
+
+/* gallery */
+.ghead{display:flex;justify-content:space-between;align-items:end;gap:16px;flex-wrap:wrap;margin-bottom:28px}
+.filters{display:flex;gap:6px;flex-wrap:wrap}
+.filters button{font:600 15px Inter,sans-serif;background:none;color:var(--ink);border:1px solid var(--line);border-radius:999px;padding:10px 16px;min-height:44px;cursor:pointer}
+.filters button[aria-pressed=true]{background:var(--ink);color:var(--bg)}
+.grid{display:grid;grid-auto-flow:dense;grid-template-columns:repeat(auto-fill,minmax(min(100%,220px),1fr));gap:10px}
+.grid .ph{aspect-ratio:1}
+.grid .ph.tall{aspect-ratio:auto;grid-row:span 2}
+.grid .ph:hover img,.grid .ph:focus-within img{filter:none}
+
+/* contact */
+.contact{background:var(--ink);color:var(--bg)}
+.contact h2{font-size:clamp(40px,8vw,104px)}
+.chan{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,240px),1fr));gap:0;margin-top:40px;border-top:1px solid var(--bg)}
+.chan a{display:block;padding:22px 0;border-bottom:1px solid var(--bg);text-decoration:none}
+.chan a:hover strong{text-decoration:underline}
+.chan small{display:block;opacity:.6;font-size:14px}
+.chan strong{font-size:20px;font-weight:600}
+footer{background:var(--ink);color:var(--bg);border-top:1px solid #333;padding:20px max(5vw,16px);font-size:14px}
+footer .wrap{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;opacity:.7}
+
+@media(max-width:820px){
+ .hero,.area{grid-template-columns:minmax(0,1fr)}
+ .trio{height:340px}
+ .area .ph{aspect-ratio:4/3}
+ nav .links a{padding:10px 8px}
+}
+</style>
+</head>
+<body>
+
+<nav><div class="wrap">
+ <b>Lua Lupinacci</b>
+ <div class="links">
+  <a href="#drag">Drag</a><a href="#ingles">Inglês</a><a href="#tattoo">Tattoo</a><a href="#foto">Foto</a><a href="#galeria">Galeria</a><a href="#contato">Contato</a>
+ </div>
+</div></nav>
+
+<header class="band"><div class="wrap hero">
+ <div>
+  <h1>Lua Lupinacci</h1>
+  <p class="lede">Drag queen no palco, professora de inglês na sala de aula, tatuadora no estúdio e fotógrafa atrás da câmera. Uma artista, quatro linguagens.</p>
+  <div class="roles"><a href="#drag">Drag</a><a href="#ingles">Aulas de inglês</a><a href="#tattoo">Tatuagem</a><a href="#foto">Fotografia</a></div>
+ </div>
+ <div class="trio">
+  <div class="ph" data-slot="hero-drag"><img src="img/drag-2.jpg" alt="Lua como Beladona Diabolika, de peruca ruiva e luvas pretas"><span>Drag</span></div>
+  <div class="ph" data-slot="hero-ingles"><img src="img/ingles-1.jpg" alt="Retrato da Lua, de cabelo ruivo e preto"><span>Inglês</span></div>
+  <div class="ph" data-slot="hero-tattoo"><img src="img/tattoo-2.jpg" alt="Lua sorrindo com a máquina de tatuagem na mão"><span>Tattoo</span></div>
+  <div class="ph" data-slot="hero-foto"><img src="img/foto-1.jpg" alt="Retrato da Lua de cabelo verde-água e óculos brancos"><span>Foto</span></div>
+ </div>
+</div></header>
+
+<div class="marquee" aria-hidden="true"><div>Drag · Inglês · Tatuagem · Fotografia · Performance · Aulas · Fineline · Retratos · Drag · Inglês · Tatuagem · Fotografia · Performance · Aulas · Fineline · Retratos · </div></div>
+
+<section id="drag" class="band"><div class="wrap area">
+ <div class="ph" data-slot="drag"><img src="img/drag-1.jpg" alt="Beladona Diabolika de vestido preto em frente a um muro com luzes"><span>Beladona Diabolika</span></div>
+ <div>
+  <span class="tag">Drag</span>
+  <h2>No palco, ela é Beladona Diabolika.</h2>
+  <p class="txt">Performances com lip sync, apresentação de eventos e festas. Disponível para casas noturnas, aniversários, eventos corporativos e campanhas.</p>
+  <ul class="list">
+   <li><span>Shows e lip sync</span><small>Casas e festas</small></li>
+   <li><span>Hostess e apresentação</span><small>Eventos</small></li>
+   <li><span>Campanhas e fotos</span><small>Marcas</small></li>
+  </ul>
+  <a class="btn" href="#contato">Contratar show</a>
+ </div>
+</div></section>
+
+<section id="ingles" class="band inv"><div class="wrap area">
+ <div>
+  <span class="tag">Inglês</span>
+  <h2>Inglês sem medo de errar.</h2>
+  <p class="txt">Aulas online ou presenciais, do iniciante ao avançado, focadas no inglês que você usa de verdade.</p>
+  <ul class="list">
+   <li><span>Iniciante</span><small>Primeiros passos</small></li>
+   <li><span>Intermediário</span><small>Ganhar fluência</small></li>
+   <li><span>Avançado</span><small>Refinar e ganhar confiança</small></li>
+   <li><span>Online ou presencial</span><small>Você escolhe</small></li>
+  </ul>
+  <a class="btn" href="#contato">Agendar aula</a>
+ </div>
+ <div class="ph" data-slot="ingles"><img src="img/ingles-1.jpg" alt="Retrato da Lua, professora de inglês"><span>Teacher Lua</span></div>
+</div></section>
+
+<section id="tattoo" class="band"><div class="wrap area">
+ <div class="ph" data-slot="tattoo"><img src="img/tattoo-4.jpg" alt="Lua tatuando o braço de uma cliente no estúdio"><span>No estúdio</span></div>
+ <div>
+  <span class="tag">Tattoo</span>
+  <h2>Da linha fina à cobertura.</h2>
+  <div class="stats"><div><b>6 anos</b><small>tatuando</small></div><div><b>2023 · 24 · 25</b><small>Melhor do ano nas categorias Tatuador(a) e Estúdio, em votação popular online de Araçoiaba da Serra (SP)</small></div></div>
+  <p class="txt">Blackwork, coloridas, coberturas e fineline, em projetos autorais ou sob encomenda no estúdio <a href="https://www.instagram.com/passonaccitattoo/" rel="noopener">@passonaccitattoo</a>. Envie sua ideia e referências para receber um orçamento.</p>
+  <ul class="list">
+   <li><span>Blackwork</span><small>Preto sólido</small></li>
+   <li><span>Coloridas</span><small>Cor e personagens</small></li>
+   <li><span>Cobertura</span><small>Nova vida para tattoos antigas</small></li>
+   <li><span>Fineline</span><small>Traço fino e delicado</small></li>
+  </ul>
+  <a class="btn" href="#contato">Pedir orçamento</a>
+ </div>
+</div></section>
+
+<section id="foto" class="band inv"><div class="wrap area">
+ <div>
+  <span class="tag">Fotografia</span>
+  <h2>O registro além do óbvio.</h2>
+  <p class="txt">Como @lupics.jpg, ela fotografa principalmente eventos e festas, além de cosplay e performances, com o mesmo olhar que leva para o palco e para a pele. Veja mais em <a href="https://www.instagram.com/lupics.jpg/" rel="noopener">@lupics.jpg</a>.</p>
+  <ul class="list">
+   <li><span>Eventos e festas</span><small>Cobertura</small></li>
+   <li><span>Cosplay</span><small>Ensaios e convenções</small></li>
+   <li><span>Shows e performances</span><small>Palco e drag</small></li>
+  </ul>
+  <a class="btn" href="#contato">Contratar cobertura</a>
+ </div>
+ <div class="ph" data-slot="foto"><img src="img/foto-3.jpg" alt="Cosplay com cartas de baralho voando, foto de @lupics.jpg"><span>Foto: @lupics.jpg</span></div>
+</div></section>
+
+<section id="galeria" class="band"><div class="wrap">
+ <div class="ghead">
+  <h2>Galeria</h2>
+  <div class="filters" role="group" aria-label="Filtrar galeria">
+   <button id="f-all" data-f="all" aria-pressed="true">Tudo</button>
+   <button id="f-drag" data-f="drag" aria-pressed="false">Drag</button>
+   <button id="f-ingles" data-f="ingles" aria-pressed="false">Inglês</button>
+   <button id="f-tattoo" data-f="tattoo" aria-pressed="false">Tattoo</button>
+   <button id="f-foto" data-f="foto" aria-pressed="false">Foto</button>
+  </div>
+ </div>
+ <div class="grid" id="grid"></div>
+</div></section>
+
+<section id="contato" class="band contact"><div class="wrap">
+ <h2>Vamos conversar.</h2>
+ <p style="margin-top:16px;font-size:18px;opacity:.75;max-width:50ch">Shows, aulas, tatuagem ou fotografia: mande uma mensagem dizendo o que você procura.</p>
+ <div class="chan">
+  <a href="https://www.instagram.com/_lupinacci.exe/" rel="noopener"><small>Instagram</small><strong>@_lupinacci.exe</strong></a>
+  <a href="https://www.instagram.com/passonaccitattoo/" rel="noopener"><small>Estúdio de tatuagem</small><strong>@passonaccitattoo</strong></a>
+  <a href="https://www.instagram.com/lupics.jpg/" rel="noopener"><small>Fotografia</small><strong>@lupics.jpg</strong></a>
+  <a href="https://wa.me/5515996008640" rel="noopener"><small>WhatsApp</small><strong>(15) 99600-8640</strong></a>
+  <a href="mailto:lua.lupinacci@gmail.com"><small>E-mail</small><strong>lua.lupinacci@gmail.com</strong></a>
+ </div>
+</div></section>
+
+<footer><div class="wrap"><span>© 2026 Lua Lupinacci</span><span>Drag · Inglês · Tattoo · Foto</span></div></footer>
+
+<script>
+{
+ // Fotos da galeria: preencha src com a imagem quando tiver.
+ const photos=[
+  {c:'drag',t:'Beladona Diabolika',tall:1,src:'img/drag-1.jpg'},{c:'foto',t:'Cosplay',src:'img/foto-3.jpg'},{c:'tattoo',t:'Na cadeira',src:'img/tattoo-3.jpg'},
+  {c:'ingles',t:'Teacher Lua',src:'img/ingles-1.jpg'},{c:'foto',t:'Performance',tall:1,src:'img/foto-8.jpg'},{c:'drag',t:'Beladona Diabolika',src:'img/drag-2.jpg'},
+  {c:'foto',t:'Cosplay',src:'img/foto-5.jpg'},{c:'tattoo',t:'Retrato',tall:1,src:'img/tattoo-1.jpg'},{c:'foto',t:'Show',src:'img/foto-9.jpg'},
+  {c:'tattoo',t:'Bastidores',src:'img/tattoo-2.jpg'},{c:'foto',t:'Evento',src:'img/foto-2.jpg'},{c:'foto',t:'Cosplay',src:'img/foto-6.jpg'},
+  {c:'tattoo',t:'Estúdio',src:'img/tattoo-4.jpg'},{c:'foto',t:'Cosplay',src:'img/foto-7.jpg'},{c:'foto',t:'Cosplay',src:'img/foto-4.jpg'},
+  {c:'foto',t:'Retrato da Lua',src:'img/foto-1.jpg'}
+ ];
+ const names={drag:'Drag',ingles:'Inglês',tattoo:'Tattoo',foto:'Foto'};
+ const grid=document.getElementById('grid');
+ const render=f=>{
+  grid.innerHTML=photos.filter(p=>f==='all'||p.c===f).map(p=>
+   `<div class="ph${p.tall?' tall':''}">${p.src?`<img src="${p.src}" alt="${p.t}" loading="lazy">`:''}<span>${names[p.c]} · ${p.t}</span></div>`).join('');
+ };
+ render('all');
+ document.querySelectorAll('.filters button').forEach(b=>b.addEventListener('click',()=>{
+  document.querySelectorAll('.filters button').forEach(x=>x.setAttribute('aria-pressed',x===b));
+  render(b.dataset.f);
+ }));
+}
+</script>
+</body>
+</html>
